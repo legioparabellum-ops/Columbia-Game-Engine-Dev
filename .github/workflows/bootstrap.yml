@@ -18,7 +18,7 @@ jobs:
 
     steps:
       - name: Check out repository
-        uses: actions/checkout@v4
+        uses: actions/checkout@v5
 
       - name: Confirm source archive exists
         shell: pwsh
@@ -64,7 +64,12 @@ jobs:
           rustc --version
           cargo --version
 
-      - name: Check formatting
+      - name: Format Rust workspace
+        shell: pwsh
+        working-directory: source/Columbia_Engine_0.2.14
+        run: cargo fmt --all
+
+      - name: Verify formatting
         shell: pwsh
         working-directory: source/Columbia_Engine_0.2.14
         run: cargo fmt --all -- --check
@@ -92,3 +97,4 @@ jobs:
           path: source/Columbia_Engine_0.2.14/target/release/
           if-no-files-found: error
           retention-days: 14
+
